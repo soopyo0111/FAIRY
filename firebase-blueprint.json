@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and point management",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "phone": { "type": "string" },
+        "businessNumber": { "type": "string" },
+        "companyName": { "type": "string" },
+        "points": { "type": "number", "description": "Accrued points from payments" },
+        "isAdmin": { "type": "boolean" },
+        "isApproved": { "type": "boolean", "description": "Whether the user has been approved by an admin" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "PPF film reservation record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["bank_transfer", "kakao_pay", "card"] },
+        "carModel": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productName", "price", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual user data"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Reservation records"
+    }
+  }
+}
